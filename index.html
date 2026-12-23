@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>成就日历 · 支持与说明 — Achievement Calendar Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fffbf5;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #e8631a;
+      --accent-soft: rgba(232, 99, 26, 0.1);
+      --line: #e7dfd5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1f1b18;
+        --text: #f5f2ed;
+        --muted: #b5aea6;
+        --accent: #ff8a47;
+        --accent-soft: rgba(255, 138, 71, 0.14);
+        --line: #332c27;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--card);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+    p, li {
+      margin: 0 0 8px;
+      color: var(--muted);
+    }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; margin: 0; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover { text-decoration: underline; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="page-title">成就日历 · 支持中心</h1>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-zh" type="button" class="active" onclick="setLang('zh')">简体中文</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <article data-lang="zh" class="visible">
+      <section class="card">
+        <h2>关于「成就日历」</h2>
+        <p>「成就日历」（Achievement Calendar）是一款专为 iPhone 与 iPad 打造的离线优先日历、打卡与个人成就记录应用。支持农历与法定节假日调休、多人物记录、成就路径点亮、番茄专注与灵动岛、统计与多年热力图、iCloud 私有库多设备同步及完整数据导出。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./privacy-policy.html">查看隐私政策</a>
+          <a class="btn" href="https://github.com/kangqingyu/achievement-calendar-site/issues" target="_blank" rel="noopener">反馈与技术支持</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>常见问题</h2>
+        <ul>
+          <li><strong>iCloud 多设备同步</strong>：所有记录均通过你个人的 Apple CloudKit 私有库同步。请确保同一 Apple ID 在各设备上均已开启 iCloud 与「成就日历」同步权限。</li>
+          <li><strong>Pro 买断与家人共享</strong>：成就日历 Pro 为一次性买断（非订阅），支持 App Store 家人共享。换机或重装后可在「设置 → Pro」点击「恢复购买」。</li>
+          <li><strong>数据备份与导出</strong>：可在「设置 → 数据管理」随时导出 <code>.acbackup</code> 完整归档（含照片）、CSV 或 ICS 文件，不绑定任何云账号。</li>
+          <li><strong>法定节假日与调休更新</strong>：应用内置已发布年份的法定节假日安排，并在每年国务院发布新通知后通过签名公共数据包自动静默更新。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>联系开发者</h2>
+        <p>如遇到使用问题、同步异常、节假日数据纠错或功能建议，欢迎在 <a href="https://github.com/kangqingyu/achievement-calendar-site/issues" target="_blank" rel="noopener">GitHub Issues</a> 提交反馈，我们会尽快跟进。</p>
+      </section>
+
+      <footer>
+        <p>成就日历（Achievement Calendar）· <a href="./privacy-policy.html">隐私政策</a></p>
+      </footer>
+    </article>
+
+    <article data-lang="en">
+      <section class="card">
+        <h2>About Achievement Calendar</h2>
+        <p>Achievement Calendar is an offline-first calendar, habit logging, focus timer, and personal milestone app for iPhone and iPad. It features Lunar &amp; statutory holiday calendars, multi-person logs, achievement paths, Pomodoro with Live Activities, multi-year heatmaps, personal iCloud sync, and full local data export.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./privacy-policy.html">Privacy Policy</a>
+          <a class="btn" href="https://github.com/kangqingyu/achievement-calendar-site/issues" target="_blank" rel="noopener">Support &amp; Feedback</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>FAQ</h2>
+        <ul>
+          <li><strong>iCloud Sync</strong>: All personal data syncs via your private Apple CloudKit database. Make sure all devices are signed into the same Apple Account with iCloud enabled for Achievement Calendar.</li>
+          <li><strong>Pro Lifetime &amp; Family Sharing</strong>: Achievement Calendar Pro is a one-time purchase (no subscription) with App Store Family Sharing enabled. Use "Restore Purchases" in Settings &rarr; Pro on a new device.</li>
+          <li><strong>Backup &amp; Export</strong>: Export your complete data anytime from Settings &rarr; Data Management as an <code>.acbackup</code> archive (including photos), CSV, or ICS.</li>
+          <li><strong>Statutory Holidays</strong>: Published schedules are bundled in the app and updated automatically via digitally signed public feeds whenever official notices are released.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>For bug reports, holiday schedule corrections, or feature requests, please open a ticket on <a href="https://github.com/kangqingyu/achievement-calendar-site/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+      </section>
+
+      <footer>
+        <p>Achievement Calendar &middot; <a href="./privacy-policy.html">Privacy Policy</a></p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+      });
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.getElementById('page-title').textContent =
+        lang === 'zh' ? '成就日历 · 支持中心' : 'Achievement Calendar · Support';
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('en')) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>

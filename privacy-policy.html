@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隐私政策 · Privacy Policy — 成就日历 / Achievement Calendar</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fffbf5;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #e8631a;
+      --line: #e7dfd5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1f1b18;
+        --text: #f5f2ed;
+        --muted: #b5aea6;
+        --accent: #ff8a47;
+        --line: #332c27;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--card);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+    p, li {
+      margin: 0 0 8px;
+      color: var(--muted);
+    }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; margin: 0; }
+    footer {
+      margin-top: 28px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="page-title">成就日历 · 隐私政策</h1>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-zh" type="button" class="active" onclick="setLang('zh')">简体中文</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <article data-lang="zh" class="visible">
+      <section class="card">
+        <h2>你的数据始终只属于你</h2>
+        <p>「成就日历」（Achievement Calendar）不含任何广告、不进行跨应用或跨网站跟踪，也不接入任何第三方统计、分析或崩溃上报 SDK。你的全部记录、事项、人物、计划、成就目标与照片仅保存在你的设备本机与你个人的 iCloud 账户中。</p>
+      </section>
+
+      <section class="card">
+        <h2>1. 本机存储与个人 iCloud 私有库</h2>
+        <p>你的所有个人数据使用 Apple SwiftData 存于本机；当你开启 iCloud 同步时，数据仅通过你自己的 Apple CloudKit 私有数据库在你的多台设备间同步。开发者不架设、也不运营任何收集、存储或读取你个人数据的后台服务器。</p>
+      </section>
+
+      <section class="card">
+        <h2>2. 按需申请的系统权限</h2>
+        <ul>
+          <li><strong>系统日历</strong>：仅在你主动开启系统日程显示或新建系统日程时申请相应权限（完整访问或仅添加日程），首启不会弹窗。</li>
+          <li><strong>照片</strong>：为记录挑选照片使用系统照片选择器（PhotosPicker），不申请相册读取权限；仅在你主动将分享卡片保存至相册时申请「仅添加照片」权限。</li>
+          <li><strong>本地通知与实时活动</strong>：仅在你主动开始番茄专注或开启计划/倒数日提醒时按需申请。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. 照片元数据剥离与锁屏展示隐私</h2>
+        <p>应用在保存或备份用户选取的照片前，会自动剥离 EXIF、GPS 位置、设备型号与拍摄时间等隐私元数据。锁屏小组件与实时活动默认仅展示最小状态与时间，不会显示具体事项或标题，且照片永不出现在通知、小组件或实时活动中。</p>
+      </section>
+
+      <section class="card">
+        <h2>4. 公共节假日数据与内购交易</h2>
+        <p>为保持法定节假日调休安排准确，应用会通过 Apple CloudKit 公共数据库或 HTTPS 拉取带数字签名的公共节假日数据文件，该请求不包含任何个人或设备标识。Pro 一次买断与家人共享权益由 Apple 通过 StoreKit 2 独立处理，开发者不接触你的支付信息。</p>
+      </section>
+
+      <section class="card">
+        <h2>5. 你的完全控制权</h2>
+        <p>你可随时在应用内「设置 → 数据管理」完整导出全部数据（<code>.acbackup</code> 备份归档、CSV 或 ICS），或一键永久删除本机与 iCloud 私有库中的全部个人数据。</p>
+      </section>
+
+      <footer>
+        <p>适用版本：成就日历 v1.0 ｜ 生效日期：2026 年 ｜ 如有隐私相关问题，请通过 App Store 支持页面与开发者联系。</p>
+      </footer>
+    </article>
+
+    <article data-lang="en">
+      <section class="card">
+        <h2>Your data stays yours</h2>
+        <p>Achievement Calendar contains no ads, performs no cross-app or cross-site tracking, and integrates zero third-party analytics, telemetry, or crash-reporting SDKs. All of your records, activities, people, plans, goals, and photos remain on your device and in your personal iCloud account.</p>
+      </section>
+
+      <section class="card">
+        <h2>1. Local Storage &amp; Personal iCloud Private Database</h2>
+        <p>Your personal data is stored locally using Apple SwiftData. When iCloud sync is enabled on your device, data syncs solely across your own devices via Apple CloudKit Private Database. The developer operates no backend servers that collect, store, or inspect your personal data.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. On-Demand System Permissions</h2>
+        <ul>
+          <li><strong>Calendars</strong>: Requested only when you choose to display system calendar events or create a new system event—never prompted on first launch.</li>
+          <li><strong>Photos</strong>: Picking photos uses the system PhotosPicker without requesting library read access. Add Photos Only permission is requested solely when you save a share card to Photos.</li>
+          <li><strong>Notifications &amp; Live Activities</strong>: Requested only when you start a focus session or enable reminders.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Photo Metadata Stripping &amp; Lock Screen Privacy</h2>
+        <p>Before storing or backing up any selected photo, Achievement Calendar strips EXIF, GPS location, camera model, and capture metadata. Lock screen widgets and Live Activities hide titles by default until you explicitly opt in, and photos never appear in notifications, widgets, or Live Activities.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Public Holiday Feed &amp; In-App Purchases</h2>
+        <p>To keep statutory holiday schedules up to date, the app fetches a digitally signed public holiday data file via Apple CloudKit Public Database or HTTPS; this request contains no personal or device identifiers. One-time Pro purchases and Family Sharing entitlements are processed solely by Apple via StoreKit 2.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Full Export &amp; Permanent Deletion</h2>
+        <p>You can export all of your data at any time (<code>.acbackup</code> archive, CSV, or ICS) or permanently delete all local and iCloud records from Settings &rarr; Data Management.</p>
+      </section>
+
+      <footer>
+        <p>Applies to Achievement Calendar v1.0 &middot; Effective 2026 &middot; For privacy inquiries, please reach out via the App Store support page.</p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+      });
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.getElementById('page-title').textContent =
+        lang === 'zh' ? '成就日历 · 隐私政策' : 'Achievement Calendar · Privacy Policy';
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('en')) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
